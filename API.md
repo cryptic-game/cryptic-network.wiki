@@ -5,20 +5,20 @@ An normal uuid version 4.
 
 ## Network
 - `uuid: UUID`
-- `hidden: Boolean`
-- `owner: UUID`
-- `name: String`
+- `hidden: Boolean` whether the network is public or private
+- `owner: UUID` the owner of the network
+- `name: String` name of the network
 
 ## Member
 - `uuid: UUID`
-- `network: UUID`
+- `network: UUID` 
 - `device: UUID`
 
 ## Invitation
 - `uuid: UUID`
 - `network: UUID`
-- `device: UUID`
-- `request: Boolean`
+- `device: UUID` 
+- `request: Boolean` whether it is a join request or invitation
 
 # Endpoints
 
