@@ -23,6 +23,18 @@ An normal uuid version 4.
 # User-Endpoints
 The key `uuid` is always the uuid of a network.
 
+## Get a network by uuid
+Endpoint: `get`  
+
+Input:
+- `uuid: UUID`  
+
+Output:  
+- `Network`
+
+Error:
+- `network_not_found`
+
 ## Get network by name
 Endpoint: `name`
 
@@ -45,18 +57,6 @@ Output:
 - `networks: [Network]`
 
 Error: `-/-`
-
-## Get a specific network
-Endpoint: `get`  
-
-Input:
-- `uuid: UUID`  
-
-Output:  
-- `Network`
-
-Error:
-- `network_not_found`
 
 ## Get all public networks
 Endpoint: `public`  
