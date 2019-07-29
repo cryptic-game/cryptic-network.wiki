@@ -123,7 +123,7 @@ Error:
 - `invitation_not_found`
 - `no_permissions`
 
-## Accept an invitation
+## Deny an invitation
 Endpoint: `deny`
 
 Input:
