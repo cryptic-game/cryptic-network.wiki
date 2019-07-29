@@ -141,7 +141,6 @@ Endpoint: `invitations`
 
 Input:
 - `device: UUID`
-- `request: Boolean` whether only requests or only invitations
 
 Output:
 `invitations: [Invitation]`
@@ -155,7 +154,6 @@ Endpoint: `requests`
 Input:
 - `uuid: UUID`
 - `device: UUID`
-- `request: Boolean` whether only requests or only invitations
 
 Output:
 `requests: [Invitation]`
