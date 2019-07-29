@@ -20,7 +20,8 @@ An normal uuid version 4.
 - `device: UUID` 
 - `request: Boolean` whether it is a join request or invitation
 
-# Endpoints
+# User-Endpoints
+The key `uuid` is always the uuid of a network.
 
 ## Get all networks by device
 Endpoint: `member`  
@@ -109,5 +110,95 @@ Error:
 - `network_not_found`
 - `no_permissions`
 
-## WORK IN PROGRESS..
-Wait for the upcoming documentation
+## Accept an invitation
+Endpoint: `accept`
+
+Input:
+- `uuid: UUID`
+
+Output:
+- `result: Boolean`
+
+Error:
+- `invitation_not_found`
+- `no_permissions`
+
+## Accept an invitation
+Endpoint: `deny`
+
+Input:
+- `uuid: UUID`
+
+Output:
+- `result: Boolean`
+
+Error:
+- `invitation_not_found`
+- `no_permissions`
+
+## Get all invitations or requests
+Endpoint: `invitations`
+
+Input:
+- `device: UUID`
+- `request: Boolean` whether only requests or only invitations
+
+Output:
+`invitations: [Invitation]`
+
+Error:
+- `no_permissions`
+
+## Get all requests
+Endpoint: `requests`
+
+Input:
+- `uuid: UUID`
+- `device: UUID`
+- `request: Boolean` whether only requests or only invitations
+
+Output:
+`requests: [Invitation]`
+
+Error:
+- `no_permissions`
+
+## Kick device out of network
+Endpoint: `kick`
+
+Input:
+- `uuid: UUID`
+- `device: UUID`
+
+Output:
+- `result: Boolean`
+
+Error:
+- `no_permissions`
+
+## Leave a network
+Endpoint: `leave`
+
+Input:
+- `uuid: UUID`
+- `device: UUID`
+
+Output:
+- `result: Boolean`
+
+Error:
+- `no_permissions`
+
+# Microservice-Endpoints
+
+## Check if device is connected to another device
+Endpoint: `check`
+
+Input:
+- `source: UUID`
+- `destination: UUID`
+
+Output:
+- `connected: Boolean`
+
+Error: `-/-`
