@@ -166,7 +166,6 @@ Endpoint: `requests`
 
 Input:
 - `uuid: UUID`
-- `device: UUID`
 
 Output:
 `requests: [Invitation]`
