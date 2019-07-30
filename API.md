@@ -149,7 +149,7 @@ Error:
 - `invitation_not_found`
 - `no_permissions`
 
-## Get all invitations or requests
+## Get all invitations
 Endpoint: `invitations`
 
 Input:
