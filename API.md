@@ -199,6 +199,18 @@ Output:
 Error:
 - `no_permissions`
 
+## Get members of a network
+Endpoint: `members`
+
+Input:
+- `uuid: UUID`
+
+Output:
+- `members: [Member]`
+
+Error:
+- `network_not_found`
+
 # Microservice-Endpoints
 
 ## Check if device is connected to another device
