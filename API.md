@@ -161,6 +161,20 @@ Output:
 Error:
 - `no_permissions`
 
+
+## Revoke an invitation
+Endpoint: `revoke`
+
+Input:
+- `uuid: UUID`
+
+Output:
+- `result: Boolean`
+
+Error:
+- `invitation_not_found`
+- `no_permissions`
+
 ## Get all requests
 Endpoint: `requests`
 
