@@ -68,6 +68,17 @@ Output:
 
 Error: `-/-`
 
+## Get all networks of a device where the device is the owner
+Endpoint: `owner`
+
+Input:
+- `device: UUID`
+
+Output:
+- `networks: [Network]`
+
+Error: `-/-`
+
 ## Create a network
 Endpoint: `create`
 
@@ -224,6 +235,7 @@ Output:
 
 Error:
 - `network_not_found`
+
 
 # Microservice-Endpoints
 
