@@ -250,3 +250,13 @@ Output:
 - `connected: Boolean`
 
 Error: `-/-`
+
+## Delete all user related information
+Endpoint: `delete_user`
+
+Input:
+- `user_uuid: UUID`
+
+Output: `-/-`
+
+Error: `-/-`
