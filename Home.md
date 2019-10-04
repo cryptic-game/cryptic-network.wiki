@@ -3,7 +3,7 @@ This is a microservice written in Java for the backend of the game Cryptic.
 
 API-Reference for the `master` branch: [API Reference](https://github.com/cryptic-game/cryptic-network/wiki/API-Reference)
 
-API-Reference for the `experimental` branch: [API Reference \[experimental\]](https://github.com/cryptic-network/cryptic-device/wiki/API-Reference-[experimental])
+API-Reference for the `experimental` branch: [API Reference \[experimental\]](https://github.com/cryptic-game/cryptic-network/wiki/API-Reference-[experimental])
 
 ## Description
 This microservice can connect between devices with simple networks.
