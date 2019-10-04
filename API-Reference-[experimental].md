@@ -12,7 +12,7 @@ Response:
 {
   "uuid":"<uuid of the network [string, UUID]>",
   "hidden":"<visibility of the network [boolean]>",
-  "owner":"<uuid of the of of the network [string, UUID]>",
+  "owner":"<uuid of the of the network [string, UUID]>",
   "name":"<name of the network [string]>"
 }
 ```
@@ -35,7 +35,7 @@ Response:
 {
   "uuid":"<uuid of the network [string, UUID]>",
   "hidden":"<visibility of the network [boolean]>",
-  "owner":"<uuid of the of of the network [string, UUID]>",
+  "owner":"<uuid of the of the network [string, UUID]>",
   "name":"<name of the network [string]>"
 }
 ```
@@ -59,7 +59,7 @@ Response:
     [{
       "uuid":"<uuid of the network [string, UUID]>",
       "hidden":"<visibility of the network [boolean]>",
-      "owner":"<uuid of the of of the network [string, UUID]>",
+      "owner":"<uuid of the of the network [string, UUID]>",
       "name":"<name of the network [string]>"
     }]
 }
@@ -79,11 +79,11 @@ Response:
 {
   "uuid":"<uuid of the network [string, UUID]>",
   "hidden":"<visibility of the network [boolean]>",
-  "owner":"<uuid of the of of the network [string, UUID]>",
+  "owner":"<uuid of the of the network [string, UUID]>",
   "name":"<name of the network [string]>"
 }
 ```
-* the device is member of more than two networks
+* the device is owner of more than two networks
 ```json
 {
   "error":"maximum_networks_reached"
@@ -147,7 +147,7 @@ Response:
     [{
       "uuid":"<uuid of the network [string, UUID]>",
       "hidden":"<visibility of the network [boolean]>",
-      "owner":"<uuid of the of of the network [string, UUID]>",
+      "owner":"<uuid of the of the network [string, UUID]>",
       "name":"<name of the network [string]>"
     }]
 }
@@ -249,7 +249,7 @@ Response:
 ```
 
 ## /owner
-### Get All Networks Where the Device a the Owner
+### Get All Networks Where the Device is the Owner
 
 Required parameters:
 - `device`: uuid of the device \[*string*, UUID]
@@ -262,7 +262,7 @@ Response:
     [{
       "uuid":"<uuid of the network [string, UUID]>",
       "hidden":"<visibility of the network [boolean]>",
-      "owner":"<uuid of the of of the network [string, UUID]>",
+      "owner":"<uuid of the of the network [string, UUID]>",
       "name":"<name of the network [string]>"
     }]
 }
@@ -323,7 +323,7 @@ Response:
   "error":"invitation_not_found"
 }
 ```
-* the user has no permissions to accept the invitation/request
+* the user has no permissions to accept the invitation
 ```json
 {
   "error":"no_permissions"
@@ -349,7 +349,7 @@ Response:
   "error":"invitation_not_found"
 }
 ```
-* the user has no permissions to deny the invitation/request
+* the user has no permissions to deny the invitation
 ```json
 {
   "error":"no_permissions"
@@ -375,7 +375,7 @@ Response:
     }]
 }
 ```
-* the user has no permissions for the owner device of the network
+* the network does not exist or the user has no permissions for the owner device of the network
 ```json
 {
   "error":"no_permissions"
@@ -396,7 +396,7 @@ Response:
   "result":true
 }
 ```
-* the user has no permissions for the owner device of the network
+* the network does not exist or the user has no permissions for the owner device of the network
 ```json
 {
   "error":"no_permissions"
@@ -453,4 +453,39 @@ Response:
 {
   "error":"no_permissions"
 }
+```
+
+# MicroService Endpoints
+
+## /check
+### Check Whether Two Devices are in the Same Network
+
+Required parameters:
+- `source`: uuid of the source device \[*string*, UUID]
+- `destination`: uuid of destination device \[*string*, UUID]
+
+Response:
+* the two devices are in the same network:
+```json
+{
+  "connected":true
+}
+```
+* the two devices are not in the same network:
+```json
+{
+  "connected":false
+}
+```
+
+## /delete_user
+### Delete All Networks, Memberships and Invitation of the User
+
+Required parameters:
+- `user_uuid`: uuid of the user \[*string*, UUID]
+
+Response:
+* the two devices are in the same network:
+```json
+{}
 ```
