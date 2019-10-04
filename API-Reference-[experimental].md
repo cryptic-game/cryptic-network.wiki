@@ -16,7 +16,7 @@ Response:
   "name":"<name of the network [string]>"
 }
 ```
-* the network does not exist
+* the network does not exist:
 ```json
 {
   "error":"network_not_found"
@@ -39,7 +39,7 @@ Response:
   "name":"<name of the network [string]>"
 }
 ```
-* the network does not exist
+* the network does not exist:
 ```json
 {
   "error":"network_not_found"
@@ -83,25 +83,25 @@ Response:
   "name":"<name of the network [string]>"
 }
 ```
-* the device is owner of more than two networks
+* the device is owner of more than two networks:
 ```json
 {
   "error":"maximum_networks_reached"
 }
 ```
-* the name is not valid
+* the name is not valid:
 ```json
 {
   "error":"invalid_name"
 }
 ```
-* the name is already in use
+* the name is already in use:
 ```json
 {
   "error":"name_already_in_use"
 }
 ```
-* the user has no permissions for the device
+* the user has no permissions for the device:
 ```json
 {
   "error":"no_permissions"
@@ -126,7 +126,7 @@ Response:
     }]
 }
 ```
-* the network does not exist or the user has no permissions for the owner device of the network
+* the network does not exist or the user has no permissions for the owner device of the network:
 ```json
 {
   "error":"network_not_found"
@@ -170,25 +170,25 @@ Response:
   "request":true
 }
 ```
-* the network does not exist
+* the network does not exist:
 ```json
 {
   "error":"network_not_found"
 }
 ```
-* the device is already member of the network
+* the device is already member of the network:
 ```json
 {
   "error":"already_member_of_network"
 }
 ```
-* the device has already been invited to the network or has already requestd to join the network
+* the device has already been invited to the network or has already requestd to join the network:
 ```json
 {
   "error":"invitation_already_exists"
 }
 ```
-* the user has no permissions for the device
+* the user has no permissions for the device:
 ```json
 {
   "error":"no_permissions"
@@ -214,7 +214,7 @@ Response:
     }]
 }
 ```
-* the user has no permissions for the device
+* the user has no permissions for the device:
 ```json
 {
   "error":"no_permissions"
@@ -235,7 +235,7 @@ Response:
   "result":true
 }
 ```
-* the user has no permissions for the device or the network does not exist
+* the user has no permissions for the device or the network does not exist:
 ```json
 {
   "error":"no_permissions"
@@ -285,19 +285,19 @@ Response:
   "request":false
 }
 ```
-* the network does not exist or the user has no permissions for the owner device of the network
+* the network does not exist or the user has no permissions for the owner device of the network:
 ```json
 {
   "error":"network_not_found"
 }
 ```
-* the device is already member of the network
+* the device is already member of the network:
 ```json
 {
   "error":"already_member_of_network"
 }
 ```
-* the device has already been invited to the network or has already requestd to join the network
+* the device has already been invited to the network or has already requestd to join the network:
 ```json
 {
   "error":"invitation_already_exists"
@@ -317,13 +317,13 @@ Response:
   "result":true
 }
 ```
-* the invitation does not exist
+* the invitation does not exist:
 ```json
 {
   "error":"invitation_not_found"
 }
 ```
-* the user has no permissions to accept the invitation
+* the user has no permissions to accept the invitation:
 ```json
 {
   "error":"no_permissions"
@@ -343,13 +343,13 @@ Response:
   "result":true
 }
 ```
-* the invitation does not exist
+* the invitation does not exist:
 ```json
 {
   "error":"invitation_not_found"
 }
 ```
-* the user has no permissions to deny the invitation
+* the user has no permissions to deny the invitation:
 ```json
 {
   "error":"no_permissions"
@@ -375,7 +375,7 @@ Response:
     }]
 }
 ```
-* the network does not exist or the user has no permissions for the owner device of the network
+* the network does not exist or the user has no permissions for the owner device of the network:
 ```json
 {
   "error":"no_permissions"
@@ -396,13 +396,13 @@ Response:
   "result":true
 }
 ```
-* the network does not exist or the user has no permissions for the owner device of the network
+* the network does not exist or the user has no permissions for the owner device of the network:
 ```json
 {
   "error":"no_permissions"
 }
 ```
-* the device is not a member of the network
+* the device is not a member of the network:
 ```json
 {
   "result":false
@@ -422,7 +422,7 @@ Response:
   "result":true
 }
 ```
-* the network does not exist or the user has no permissions for the owner device of the network
+* the network does not exist or the user has no permissions for the owner device of the network:
 ```json
 {
   "error":"network_not_found"
@@ -442,13 +442,13 @@ Response:
   "result":true
 }
 ```
-* the invitation does not exist
+* the invitation does not exist:
 ```json
 {
   "error":"invitation_not_found"
 }
 ```
-* the user has no permissions for the device of the invitation
+* the user has no permissions for the device of the invitation:
 ```json
 {
   "error":"no_permissions"
