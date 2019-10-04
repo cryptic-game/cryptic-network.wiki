@@ -1,1 +1,456 @@
-Work in progress...
+# User Endpoints
+
+## /name
+### Get Information About a Network by its Name
+
+Required parameters:
+- `name`: name of the network \[*string*]
+
+Response:
+* success:
+```json
+{
+  "uuid":"<uuid of the network [string, UUID]>",
+  "hidden":"<visibility of the network [boolean]>",
+  "owner":"<uuid of the of of the network [string, UUID]>",
+  "name":"<name of the network [string]>"
+}
+```
+* the network does not exist
+```json
+{
+  "error":"network_not_found"
+}
+```
+
+## /get
+### Get Information About a Network by its UUID
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "uuid":"<uuid of the network [string, UUID]>",
+  "hidden":"<visibility of the network [boolean]>",
+  "owner":"<uuid of the of of the network [string, UUID]>",
+  "name":"<name of the network [string]>"
+}
+```
+* the network does not exist
+```json
+{
+  "error":"network_not_found"
+}
+```
+
+## /public
+### Get a List of All Public Networks
+
+No parameters
+
+Response:
+* success:
+```json
+{
+  "networks": 
+    [{
+      "uuid":"<uuid of the network [string, UUID]>",
+      "hidden":"<visibility of the network [boolean]>",
+      "owner":"<uuid of the of of the network [string, UUID]>",
+      "name":"<name of the network [string]>"
+    }]
+}
+```
+
+## /create
+### Create a New Network
+
+Required parameters:
+- `device`: uuid of the device that wants to create a new network \[*string*, UUID]
+- `name`: name of the new network \[*string*]
+- `hidden`: visibility of the new network \[*boolean*]
+
+Response:
+* success:
+```json
+{
+  "uuid":"<uuid of the network [string, UUID]>",
+  "hidden":"<visibility of the network [boolean]>",
+  "owner":"<uuid of the of of the network [string, UUID]>",
+  "name":"<name of the network [string]>"
+}
+```
+* the device is member of more than two networks
+```json
+{
+  "error":"maximum_networks_reached"
+}
+```
+* the name is not valid
+```json
+{
+  "error":"invalid_name"
+}
+```
+* the name is already in use
+```json
+{
+  "error":"name_already_in_use"
+}
+```
+* the user has no permissions for the device
+```json
+{
+  "error":"no_permissions"
+}
+```
+
+## /members
+### Get All Members of a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "members":
+    [{
+      "uuid":"<uuid of the membership [string, UUID]>",
+      "network":"<uuid of the network [string, UUID]>",
+      "device":"<uuid of the device [string, UUID]>"
+    }]
+}
+```
+* the network does not exist or the user has no permissions for the owner device of the network
+```json
+{
+  "error":"network_not_found"
+}
+```
+
+## /member
+### Get All Network of a Device
+
+Required parameters:
+- `device`: uuid of the device \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "networks":
+    [{
+      "uuid":"<uuid of the network [string, UUID]>",
+      "hidden":"<visibility of the network [boolean]>",
+      "owner":"<uuid of the of of the network [string, UUID]>",
+      "name":"<name of the network [string]>"
+    }]
+}
+```
+
+## /request
+### Request by a Device to Join a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+- `device`: uuid of the device \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "uuid":"<uuid of the invitation [string, UUID]>",
+  "network":"<uuid of the network [string, UUID]>",
+  "device":"<uuid of the device [string, UUID]>",
+  "request":true
+}
+```
+* the network does not exist
+```json
+{
+  "error":"network_not_found"
+}
+```
+* the device is already member of the network
+```json
+{
+  "error":"already_member_of_network"
+}
+```
+* the device has already been invited to the network or has already requestd to join the network
+```json
+{
+  "error":"invitation_already_exists"
+}
+```
+* the user has no permissions for the device
+```json
+{
+  "error":"no_permissions"
+}
+```
+
+## /invitations
+### Get All Invitations of a Device
+
+Required parameters:
+- `device`: uuid of the device \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "invitations":
+    [{
+      "uuid":"<uuid of the invitation [string, UUID]>",
+      "network":"<uuid of the network [string, UUID]>",
+      "device":"<uuid of the device [string, UUID]>",
+      "request":"<invitation is request or invitation [boolean]>"
+    }]
+}
+```
+* the user has no permissions for the device
+```json
+{
+  "error":"no_permissions"
+}
+```
+
+## /leave
+### Leave a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+- `device`: uuid of the device \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "result":true
+}
+```
+* the user has no permissions for the device or the network does not exist
+```json
+{
+  "error":"no_permissions"
+}
+```
+* the device is not a member of the network:
+```json
+{
+  "result":false
+}
+```
+
+## /owner
+### Get All Networks Where the Device a the Owner
+
+Required parameters:
+- `device`: uuid of the device \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "networks":
+    [{
+      "uuid":"<uuid of the network [string, UUID]>",
+      "hidden":"<visibility of the network [boolean]>",
+      "owner":"<uuid of the of of the network [string, UUID]>",
+      "name":"<name of the network [string]>"
+    }]
+}
+```
+
+## /invite
+### Invite a Device to Join a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+- `device`: uuid of the device \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "uuid":"<uuid of the invitation [string, UUID]>",
+  "network":"<uuid of the network [string, UUID]>",
+  "device":"<uuid of the device [string, UUID]>",
+  "request":false
+}
+```
+* the network does not exist or the user has no permissions for the owner device of the network
+```json
+{
+  "error":"network_not_found"
+}
+```
+* the device is already member of the network
+```json
+{
+  "error":"already_member_of_network"
+}
+```
+* the device has already been invited to the network or has already requestd to join the network
+```json
+{
+  "error":"invitation_already_exists"
+}
+```
+
+## /accept
+### Accept an Invitation/Request
+
+Required parameters:
+- `uuid`: uuid of the invitation \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "result":true
+}
+```
+* the invitation does not exist
+```json
+{
+  "error":"invitation_not_found"
+}
+```
+* the user has no permissions to accept the invitation/request
+```json
+{
+  "error":"no_permissions"
+}
+```
+
+## /deny
+### Deny an Invitation/Request
+
+Required parameters:
+- `uuid`: uuid of the invitation \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "result":true
+}
+```
+* the invitation does not exist
+```json
+{
+  "error":"invitation_not_found"
+}
+```
+* the user has no permissions to deny the invitation/request
+```json
+{
+  "error":"no_permissions"
+}
+```
+
+## /requests
+### Get All Requests to a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "requests":
+    [{
+      "uuid":"<uuid of the invitation [string, UUID]>",
+      "network":"<uuid of the network [string, UUID]>",
+      "device":"<uuid of the device [string, UUID]>",
+      "request":true
+    }]
+}
+```
+* the user has no permissions for the owner device of the network
+```json
+{
+  "error":"no_permissions"
+}
+```
+
+## /kick
+### Kick a Device Out of a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+- `device`: uuid of the device \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "result":true
+}
+```
+* the user has no permissions for the owner device of the network
+```json
+{
+  "error":"no_permissions"
+}
+```
+* the device is not a member of the network
+```json
+{
+  "result":false
+}
+```
+
+## /delete
+### Delete a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "result":true
+}
+```
+* the network does not exist or the user has no permissions for the owner device of the network
+```json
+{
+  "error":"network_not_found"
+}
+```
+
+## /revoke
+### Revoke an Invitation/Request
+
+Required parameters:
+- `uuid`: uuid of the invitation \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "result":true
+}
+```
+* the invitation does not exist
+```json
+{
+  "error":"invitation_not_found"
+}
+```
+* the user has no permissions for the device of the invitation
+```json
+{
+  "error":"no_permissions"
+}
+```
