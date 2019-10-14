@@ -247,6 +247,12 @@ Response:
   "result":false
 }
 ```
+* the device is the owner of the network:
+```json
+{
+  "error":"cannot_leave_own_network"
+}
+```
 
 ## /owner
 ### Get All Networks Where the Device is the Owner
@@ -406,6 +412,12 @@ Response:
 ```json
 {
   "result":false
+}
+```
+* the device is the owner of the network:
+```json
+{
+  "error":"cannot_kick_owner"
 }
 ```
 
