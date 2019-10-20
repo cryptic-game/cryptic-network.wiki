@@ -12,7 +12,7 @@ Response:
 {
   "uuid":"<uuid of the network [string, UUID]>",
   "hidden":"<visibility of the network [boolean]>",
-  "owner":"<uuid of the of the network [string, UUID]>",
+  "owner":"<uuid of the owner of the network [string, UUID]>",
   "name":"<name of the network [string]>"
 }
 ```
@@ -35,7 +35,7 @@ Response:
 {
   "uuid":"<uuid of the network [string, UUID]>",
   "hidden":"<visibility of the network [boolean]>",
-  "owner":"<uuid of the of the network [string, UUID]>",
+  "owner":"<uuid of the owner of the network [string, UUID]>",
   "name":"<name of the network [string]>"
 }
 ```
@@ -59,7 +59,7 @@ Response:
     [{
       "uuid":"<uuid of the network [string, UUID]>",
       "hidden":"<visibility of the network [boolean]>",
-      "owner":"<uuid of the of the network [string, UUID]>",
+      "owner":"<uuid of the owner of the network [string, UUID]>",
       "name":"<name of the network [string]>"
     }]
 }
@@ -79,7 +79,7 @@ Response:
 {
   "uuid":"<uuid of the network [string, UUID]>",
   "hidden":"<visibility of the network [boolean]>",
-  "owner":"<uuid of the of the network [string, UUID]>",
+  "owner":"<uuid of the owner of the network [string, UUID]>",
   "name":"<name of the network [string]>"
 }
 ```
@@ -147,7 +147,7 @@ Response:
     [{
       "uuid":"<uuid of the network [string, UUID]>",
       "hidden":"<visibility of the network [boolean]>",
-      "owner":"<uuid of the of the network [string, UUID]>",
+      "owner":"<uuid of the owner of the network [string, UUID]>",
       "name":"<name of the network [string]>"
     }]
 }
@@ -268,7 +268,7 @@ Response:
     [{
       "uuid":"<uuid of the network [string, UUID]>",
       "hidden":"<visibility of the network [boolean]>",
-      "owner":"<uuid of the of the network [string, UUID]>",
+      "owner":"<uuid of the owner of the network [string, UUID]>",
       "name":"<name of the network [string]>"
     }]
 }
@@ -497,7 +497,7 @@ Required parameters:
 - `user_uuid`: uuid of the user \[*string*, UUID]
 
 Response:
-* the two devices are in the same network:
+* success:
 ```json
 {}
 ```
