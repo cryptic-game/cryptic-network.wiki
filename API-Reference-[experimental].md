@@ -388,6 +388,32 @@ Response:
 }
 ```
 
+## /invitations/network
+### Get All Invitations to a Network
+
+Required parameters:
+- `uuid`: uuid of the network \[*string*, UUID]
+
+Response:
+* success:
+```json
+{
+  "invitations":
+    [{
+      "uuid":"<uuid of the invitation [string, UUID]>",
+      "network":"<uuid of the network [string, UUID]>",
+      "device":"<uuid of the device [string, UUID]>",
+      "request":false
+    }]
+}
+```
+* the network does not exist or the user has no permissions for the owner device of the network:
+```json
+{
+  "error":"no_permissions"
+}
+```
+
 ## /kick
 ### Kick a Device Out of a Network
 
