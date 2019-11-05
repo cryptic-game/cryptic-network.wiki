@@ -107,6 +107,12 @@ Response:
   "error":"no_permissions"
 }
 ```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
+}
+```
 
 ## /members
 ### Get All Members of a Network
@@ -194,6 +200,12 @@ Response:
   "error":"no_permissions"
 }
 ```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
+}
+```
 
 ## /invitations
 ### Get All Invitations of a Device
@@ -218,6 +230,12 @@ Response:
 ```json
 {
   "error":"no_permissions"
+}
+```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
 }
 ```
 
@@ -251,6 +269,12 @@ Response:
 ```json
 {
   "error":"cannot_leave_own_network"
+}
+```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
 }
 ```
 
@@ -309,6 +333,12 @@ Response:
   "error":"invitation_already_exists"
 }
 ```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
+}
+```
 
 ## /accept
 ### Accept an Invitation/Request
@@ -335,6 +365,12 @@ Response:
   "error":"no_permissions"
 }
 ```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
+}
+```
 
 ## /deny
 ### Deny an Invitation/Request
@@ -359,6 +395,12 @@ Response:
 ```json
 {
   "error":"no_permissions"
+}
+```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
 }
 ```
 
@@ -446,6 +488,12 @@ Response:
   "error":"cannot_kick_owner"
 }
 ```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
+}
+```
 
 ## /delete
 ### Delete a Network
@@ -464,6 +512,12 @@ Response:
 ```json
 {
   "error":"network_not_found"
+}
+```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
 }
 ```
 
@@ -490,6 +544,12 @@ Response:
 ```json
 {
   "error":"no_permissions"
+}
+```
+* the device is not online:
+```json
+{
+  "error":"device_not_online"
 }
 ```
 
